@@ -1,14 +1,15 @@
+import styles from './ReviewListItem.module.css'
 export default function ReviewListItem({item}) {
   const dateString= (new Date(item.createdAt)).toLocaleDateString()
   return (
-    <>
-      <img src={item.imgUrl} alt={item.title} />
+    <div className={styles.item}>
+      <img className={styles.image} src={item.imgUrl} alt={item.title} />
       <div>
         <h1>{item.title}</h1>
         <p>{item.rating}</p>
         <p>{dateString}</p>
         <p>{item.content}</p>
       </div>
-    </>
+    </div>
   )
 }
