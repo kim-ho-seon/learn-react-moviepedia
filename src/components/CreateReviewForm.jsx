@@ -1,8 +1,9 @@
-export default function CreateReviewForm (){
+export default function CreateReviewForm ({onSubmit}){
   const submit =(formData)=>{
     const data = Object.fromEntries(formData.entries())
-    console.log(data)
-  }
+    // console.log(data)
+    onSubmit(data)
+  };
   return (
     <form action={submit}>
       <input type="text" name="title" placeholder="제목을 입력하세요."/>
@@ -13,7 +14,6 @@ export default function CreateReviewForm (){
         <option value="4">★★★★</option>
         <option value="5">★★★★★</option>
       </select>
-    
       <textarea name="content" id="" placeholder="내용을 입력하세요."></textarea>
       <button>작성완료</button>
     </form>
