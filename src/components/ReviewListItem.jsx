@@ -1,5 +1,5 @@
 import styles from './ReviewListItem.module.css'
-export default function ReviewListItem({item}) {
+export default function ReviewListItem({item,onDelete}) {
   const dateString= (new Date(item.createdAt)).toLocaleDateString()
   return (
     <div className={styles.item}>
@@ -9,6 +9,7 @@ export default function ReviewListItem({item}) {
         <p>{item.rating}</p>
         <p>{dateString}</p>
         <p>{item.content}</p>
+        <button onClick={()=>onDelete(item.id)}>삭제하기</button>
       </div>
     </div>
   )
