@@ -1,0 +1,21 @@
+export default function CreateReviewForm (){
+  const submit =(formData)=>{
+    const data = Object.fromEntries(formData.entries())
+    console.log(data)
+  }
+  return (
+    <form action={submit}>
+      <input type="text" name="title" placeholder="제목을 입력하세요."/>
+      <select name="rating">
+        <option value="1">★</option>
+        <option value="2">★★</option>
+        <option value="3">★★★</option>
+        <option value="4">★★★★</option>
+        <option value="5">★★★★★</option>
+      </select>
+    
+      <textarea name="content" id="" placeholder="내용을 입력하세요."></textarea>
+      <button>작성완료</button>
+    </form>
+  )
+}
