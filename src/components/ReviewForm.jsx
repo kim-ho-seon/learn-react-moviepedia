@@ -1,6 +1,13 @@
 import { useEffect, useRef } from "react";
 
-export default function EditReviewForm ({ review, onSubmit }){
+export default function ReviewForm ({ 
+  review={
+    title:'',
+    imgUrl:'',
+    rating:'',
+    content:''
+  }, onSubmit,
+ }){
   const inputRef = useRef(null)
   const submit =(formData)=>{
     const data = Object.fromEntries(formData.entries())

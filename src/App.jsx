@@ -2,7 +2,7 @@ import { useState } from "react";
 import ReviewList from "./components/ReviewList";
 import mockItems from './mock.json';
 import Modal from './components/Modal';
-import CreateReviewForm from './components/CreateReviewForm';
+import ReviewForm from './components/ReviewForm';
 function App() {
   const [items,setItems] = useState(mockItems)
   const [order, setOrder] = useState('createdAt');
@@ -48,7 +48,7 @@ function App() {
         <button onClick={()=>setIsCreateReviewOpen(true)}>추가하기</button>
         <Modal isOpen={isCreateReviewOpen} onClose={()=>setIsCreateReviewOpen(false)}>
           <h2>리뷰 생성</h2>
-          <CreateReviewForm onSubmit={handleCreate} />
+          <ReviewForm onSubmit={handleCreate} />
         </Modal>
       </div>
       <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete}/>

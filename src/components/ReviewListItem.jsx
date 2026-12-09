@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import styles from './ReviewListItem.module.css'
 import Modal from './Modal';
-import EditReviewForm from './EditReviewForm';
+import ReviewForm from './ReviewForm';
 export default function ReviewListItem({ item, onUpdate, onDelete}) {
   const [isEditModalOpen,setIsEditModalOpen] = useState(false)
   const dateString= (new Date(item.createdAt)).toLocaleDateString()
@@ -19,7 +19,7 @@ export default function ReviewListItem({ item, onUpdate, onDelete}) {
         <p>{item.content}</p>
         <button onClick={()=>setIsEditModalOpen(true)}>수정</button>
         <Modal isOpen={isEditModalOpen} onClose={()=>setIsEditModalOpen(false)}>
-          <EditReviewForm review={item} onSubmit={handleEditFormSubmit}/>
+          <ReviewForm review={item} onSubmit={handleEditFormSubmit}/>
         </Modal>
         <button onClick={()=>onDelete(item.id)}>삭제하기</button>
       </div>
