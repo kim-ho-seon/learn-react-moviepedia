@@ -19,6 +19,21 @@ function App() {
     setItems((prevItems)=>[newItem,...prevItems])
     setIsCreateReviewOpen(false)
   }
+  const handleUpdate = (id, data)=>{
+    const index = items.findIndex((item)=>item.id === id);
+    const now = new Date()
+    const newItem = {
+      ...items[index], 
+      ...data,
+      updatedAt: now.valueOf(),
+    };
+    const newItems = [
+      ...items.slice(0, index),
+      newItem,
+      ...items.slice(index+1),
+    ];
+    setItems(newItems)
+  }
   const handleDelete=(id)=>{
     const nextItems = items.filter((item)=>item.id !== id)
     setItems(nextItems)
@@ -36,7 +51,7 @@ function App() {
           <CreateReviewForm onSubmit={handleCreate} />
         </Modal>
       </div>
-      <ReviewList items={sortedItems} onDelete={handleDelete}/>
+      <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete}/>
     </>
   )
 }

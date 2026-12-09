@@ -1,9 +1,14 @@
 import { useState } from 'react'
 import styles from './ReviewListItem.module.css'
 import Modal from './Modal';
-export default function ReviewListItem({item,onDelete}) {
+import EditReviewForm from './EditReviewForm';
+export default function ReviewListItem({ item, onUpdate, onDelete}) {
   const [isEditModalOpen,setIsEditModalOpen] = useState(false)
   const dateString= (new Date(item.createdAt)).toLocaleDateString()
+  const handleEditFormSubmit = (data) => {
+    onUpdate(item.id,data)
+    setIsEditModalOpen(false)
+  }
   return (
     <div className={styles.item}>
       <img className={styles.image} src={item.imgUrl} alt={item.title} />
@@ -13,7 +18,9 @@ export default function ReviewListItem({item,onDelete}) {
         <p>{dateString}</p>
         <p>{item.content}</p>
         <button onClick={()=>setIsEditModalOpen(true)}>수정</button>
-        <Modal isOpen={isEditModalOpen} onClose={()=>setIsEditModalOpen(false)}></Modal>
+        <Modal isOpen={isEditModalOpen} onClose={()=>setIsEditModalOpen(false)}>
+          <EditReviewForm review={item} onSubmit={handleEditFormSubmit}/>
+        </Modal>
         <button onClick={()=>onDelete(item.id)}>삭제하기</button>
       </div>
     </div>
