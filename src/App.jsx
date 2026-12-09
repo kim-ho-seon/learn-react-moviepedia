@@ -2,12 +2,23 @@ import { useState } from "react";
 import ReviewList from "./components/ReviewList";
 import mockItems from './mock.json';
 import Modal from './components/Modal';
+import CreateReviewForm from './components/CreateReviewForm';
 function App() {
   const [items,setItems] = useState(mockItems)
   const [order, setOrder] = useState('createdAt');
   const [isCreateReviewOpen, setIsCreateReviewOpen]=useState(false)
   const sortedItems = items.sort((a,b)=>b[order]-a[order]);
-
+  const handleCreate = (data)=>{
+    const now = new Date();
+    const newItem = {
+      id: items.length+1,
+      ...data,
+      createdAt: now.valueOf(),
+      updatedAt: now.valueOf()
+    }
+    setItems((prevItems)=>[newItem,...prevItems])
+    setIsCreateReviewOpen(false)
+  }
   const handleDelete=(id)=>{
     const nextItems = items.filter((item)=>item.id !== id)
     setItems(nextItems)
@@ -20,7 +31,10 @@ function App() {
         <button onClick={()=>setOrder('createdAt')}>최신순</button>
         <button onClick={()=>setOrder('rating')}>베스트순</button>
         <button onClick={()=>setIsCreateReviewOpen(true)}>추가하기</button>
-        <Modal isOpen={isCreateReviewOpen} onClose={()=>setIsCreateReviewOpen(false)}>생성모달</Modal>
+        <Modal isOpen={isCreateReviewOpen} onClose={()=>setIsCreateReviewOpen(false)}>
+          <h2>리뷰 생성</h2>
+          <CreateReviewForm onSubmit={handleCreate} />
+        </Modal>
       </div>
       <ReviewList items={sortedItems} onDelete={handleDelete}/>
     </>
