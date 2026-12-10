@@ -12,6 +12,7 @@ function App() {
   const [items, setItems] = useState(mockItems);
   const [order, setOrder] = useState("createdAt");
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
+  const [locale, setLocale] = useState("ko");
   const sortedItems = items.sort((a, b) => b[order] - a[order]);
   const handleCreate = (data) => {
     const now = new Date();
@@ -41,8 +42,8 @@ function App() {
   };
 
   return (
-    <LocaleContext.Provider value="ko">
-      <Layout>
+    <LocaleContext.Provider value={locale}>
+      <Layout locale={locale} onLocaleChange={setLocale}>
         <div className={styles.buttons}>
           <div>
             <Button className={styles.orderButton} variant={order === "createdAt" ? "primary" : "ghost"} onClick={() => setOrder("createdAt")}>
