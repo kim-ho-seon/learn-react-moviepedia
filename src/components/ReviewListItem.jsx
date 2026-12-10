@@ -1,17 +1,17 @@
-import {useContext, useState} from "react";
+import {useState} from "react";
 import styles from "./ReviewListItem.module.css";
 import Modal from "./Modal";
 import ReviewForm from "./ReviewForm";
 import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
 import formatDate from "./../utils/formatDate";
-import LocaleContext from "../context/LocaleContext";
+import {useLocale} from "../context/LocaleContext";
 
 const STARS = "★★★★★";
 
 export default function ReviewListItem({item, onUpdate, onDelete}) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const locale = useContext(LocaleContext);
+  const locale = useLocale();
   const handleEditFormSubmit = (data) => {
     onUpdate(item.id, data);
     setIsEditModalOpen(false);

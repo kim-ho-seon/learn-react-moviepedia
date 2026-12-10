@@ -2,13 +2,13 @@ import logoImage from "../assets/logo.png";
 import styles from "./Layout.module.css";
 import LocaleSelect from "./LocaleSelect";
 
-export default function Layout({children, locale, onLocaleChange}) {
+export default function Layout({children}) {
   return (
     <div className={styles.layout}>
       <div className={styles.gnbContainer}>
         <div className={styles.gnb}>
           <img src={logoImage} alt="moviepedia" />
-          <LocaleSelect value={locale} onChange={onLocaleChange} />
+          <LocaleSelect />
         </div>
       </div>
       <div className={styles.main}>{children}</div>

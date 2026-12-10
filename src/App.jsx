@@ -6,13 +6,12 @@ import Button from "./components/Button";
 import ReviewForm from "./components/ReviewForm";
 import Layout from "./components/Layout";
 import styles from "./App.module.css";
-import LocaleContext from "./context/LocaleContext";
+import {LocaleProvider} from "./context/LocaleContext";
 
 function App() {
   const [items, setItems] = useState(mockItems);
   const [order, setOrder] = useState("createdAt");
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
-  const [locale, setLocale] = useState("ko");
   const sortedItems = items.sort((a, b) => b[order] - a[order]);
   const handleCreate = (data) => {
     const now = new Date();
@@ -42,8 +41,8 @@ function App() {
   };
 
   return (
-    <LocaleContext.Provider value={locale}>
-      <Layout locale={locale} onLocaleChange={setLocale}>
+    <LocaleProvider defaultValue="ko">
+      <Layout>
         <div className={styles.buttons}>
           <div>
             <Button className={styles.orderButton} variant={order === "createdAt" ? "primary" : "ghost"} onClick={() => setOrder("createdAt")}>
@@ -63,7 +62,7 @@ function App() {
         </div>
         <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
       </Layout>
-    </LocaleContext.Provider>
+    </LocaleProvider>
   );
 }
 
