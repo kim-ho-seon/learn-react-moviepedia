@@ -1,8 +1,10 @@
 import logoImage from "../assets/logo.png";
 import styles from "./Layout.module.css";
 import LocaleSelect from "./LocaleSelect";
+import useTranslate from "./../hooks/useTranslate";
 
 export default function Layout({children}) {
+  const t = useTranslate();
   return (
     <div className={styles.layout}>
       <div className={styles.gnbContainer}>
@@ -14,7 +16,9 @@ export default function Layout({children}) {
       <div className={styles.main}>{children}</div>
       <div className={styles.footerContainer}>
         <div className={styles.footer}>
-          <div>서비스 이용약관 | 개인정보 처리방침</div>
+          <div>
+            {t("terms of service")} | {t("privacy policy")}
+          </div>
         </div>
       </div>
     </div>

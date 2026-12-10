@@ -5,6 +5,7 @@ import Textarea from "./Textarea";
 import Select from "./Select";
 import placeholderImage from "../assets/placeholder.png";
 import styles from "./ReviewForm.module.css";
+import useTranslate from "./../hooks/useTranslate";
 
 export default function ReviewForm({
   review = {
@@ -15,6 +16,7 @@ export default function ReviewForm({
   },
   onSubmit,
 }) {
+  const t = useTranslate();
   const inputRef = useRef(null);
   const submit = (formData) => {
     const data = Object.fromEntries(formData.entries());
@@ -31,8 +33,8 @@ export default function ReviewForm({
       <img src={placeholderImage} />
       <div className={styles.content}>
         <div className={styles.titleRating}>
-          <Input type="text" name="title" defaultValue={review.title} placeholder="제목을 입력해 주세요." ref={inputRef} />
-          <Select name="rating" defaultValue={review.rating} placeholder="별점을 입력해 주세요.">
+          <Input type="text" name="title" defaultValue={review.title} placeholder={t("review title placeholder")} ref={inputRef} />
+          <Select name="rating" defaultValue={review.rating} placeholder={t("review rating placeholder")}>
             <option value="1">★</option>
             <option value="2">★★</option>
             <option value="3">★★★</option>
@@ -40,8 +42,8 @@ export default function ReviewForm({
             <option value="5">★★★★★</option>
           </Select>
         </div>
-        <Textarea className={styles.textarea} name="content" defaultValue={review.content} placeholder="내용을 입력해 주세요."></Textarea>
-        <Button className={styles.button}>작성완료</Button>
+        <Textarea className={styles.textarea} name="content" defaultValue={review.content} placeholder={t("review content placeholder")}></Textarea>
+        <Button className={styles.button}>{t("submit button")}</Button>
       </div>
     </form>
   );

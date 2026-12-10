@@ -6,9 +6,10 @@ import Button from "./components/Button";
 import ReviewForm from "./components/ReviewForm";
 import Layout from "./components/Layout";
 import styles from "./App.module.css";
-import {LocaleProvider} from "./context/LocaleContext";
+import useTranslate from "./hooks/useTranslate";
 
 function App() {
+  const t = useTranslate();
   const [items, setItems] = useState(mockItems);
   const [order, setOrder] = useState("createdAt");
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
@@ -41,28 +42,26 @@ function App() {
   };
 
   return (
-    <LocaleProvider defaultValue="ko">
-      <Layout>
-        <div className={styles.buttons}>
-          <div>
-            <Button className={styles.orderButton} variant={order === "createdAt" ? "primary" : "ghost"} onClick={() => setOrder("createdAt")}>
-              최신순
-            </Button>
-            <Button className={styles.orderButton} variant={order === "rating" ? "primary" : "ghost"} onClick={() => setOrder("rating")}>
-              베스트순
-            </Button>
-          </div>
-          <Button className={styles.createButton} onClick={() => setIsCreateReviewOpen(true)}>
-            추가하기
+    <Layout>
+      <div className={styles.buttons}>
+        <div>
+          <Button className={styles.orderButton} variant={order === "createdAt" ? "primary" : "ghost"} onClick={() => setOrder("createdAt")}>
+            {t("sort by latest")}
           </Button>
-          <Modal isOpen={isCreateReviewOpen} onClose={() => setIsCreateReviewOpen(false)}>
-            <h2 className={styles.modalTitle}>리뷰 생성</h2>
-            <ReviewForm onSubmit={handleCreate} />
-          </Modal>
+          <Button className={styles.orderButton} variant={order === "rating" ? "primary" : "ghost"} onClick={() => setOrder("rating")}>
+            {t("sort by best")}
+          </Button>
         </div>
-        <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
-      </Layout>
-    </LocaleProvider>
+        <Button className={styles.createButton} onClick={() => setIsCreateReviewOpen(true)}>
+          {t("create button")}
+        </Button>
+        <Modal isOpen={isCreateReviewOpen} onClose={() => setIsCreateReviewOpen(false)}>
+          <h2 className={styles.modalTitle}>{t("create review title")}</h2>
+          <ReviewForm onSubmit={handleCreate} />
+        </Modal>
+      </div>
+      <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+    </Layout>
   );
 }
 

@@ -5,13 +5,15 @@ import ReviewForm from "./ReviewForm";
 import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
 import formatDate from "./../utils/formatDate";
-import {useLocale} from "../context/LocaleContext";
+import useTranslate from "./../hooks/useTranslate";
 
 const STARS = "★★★★★";
 
 export default function ReviewListItem({item, onUpdate, onDelete}) {
+  const t = useTranslate();
+
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const locale = useLocale();
+
   const handleEditFormSubmit = (data) => {
     onUpdate(item.id, data);
     setIsEditModalOpen(false);
@@ -26,16 +28,15 @@ export default function ReviewListItem({item, onUpdate, onDelete}) {
         <p className={styles.content}>{item.content}</p>
         <div>
           <Button className={styles.button} variant="ghost" onClick={() => setIsEditModalOpen(true)}>
-            수정
+            {t("edit button")}
           </Button>
           <Modal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
-            <h2 className={styles.modalTitle}>리뷰 수정</h2>
+            <h2 className={styles.modalTitle}>{t("edit review title")}</h2>
             <ReviewForm review={item} onSubmit={handleEditFormSubmit} />
           </Modal>
           <Button className={styles.button} variant="danger" onClick={() => onDelete(item.id)}>
-            삭제
+            {t("delete button")}
           </Button>
-          <p>현재 언어 : {locale}</p>
         </div>
       </div>
     </div>
