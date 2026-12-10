@@ -6,6 +6,7 @@ import Button from "./components/Button";
 import ReviewForm from "./components/ReviewForm";
 import Layout from "./components/Layout";
 import styles from "./App.module.css";
+import LocaleContext from "./context/LocaleContext";
 
 function App() {
   const [items, setItems] = useState(mockItems);
@@ -40,26 +41,28 @@ function App() {
   };
 
   return (
-    <Layout>
-      <div className={styles.buttons}>
-        <div>
-          <Button className={styles.orderButton} variant={order === "createdAt" ? "primary" : "ghost"} onClick={() => setOrder("createdAt")}>
-            최신순
+    <LocaleContext.Provider value="ko">
+      <Layout>
+        <div className={styles.buttons}>
+          <div>
+            <Button className={styles.orderButton} variant={order === "createdAt" ? "primary" : "ghost"} onClick={() => setOrder("createdAt")}>
+              최신순
+            </Button>
+            <Button className={styles.orderButton} variant={order === "rating" ? "primary" : "ghost"} onClick={() => setOrder("rating")}>
+              베스트순
+            </Button>
+          </div>
+          <Button className={styles.createButton} onClick={() => setIsCreateReviewOpen(true)}>
+            추가하기
           </Button>
-          <Button className={styles.orderButton} variant={order === "rating" ? "primary" : "ghost"} onClick={() => setOrder("rating")}>
-            베스트순
-          </Button>
+          <Modal isOpen={isCreateReviewOpen} onClose={() => setIsCreateReviewOpen(false)}>
+            <h2 className={styles.modalTitle}>리뷰 생성</h2>
+            <ReviewForm onSubmit={handleCreate} />
+          </Modal>
         </div>
-        <Button className={styles.createButton} onClick={() => setIsCreateReviewOpen(true)}>
-          추가하기
-        </Button>
-        <Modal isOpen={isCreateReviewOpen} onClose={() => setIsCreateReviewOpen(false)}>
-          <h2 className={styles.modalTitle}>리뷰 생성</h2>
-          <ReviewForm onSubmit={handleCreate} />
-        </Modal>
-      </div>
-      <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
-    </Layout>
+        <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+      </Layout>
+    </LocaleContext.Provider>
   );
 }
 
