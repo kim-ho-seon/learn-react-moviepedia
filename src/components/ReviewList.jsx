@@ -1,15 +1,16 @@
-import ReviewListItem from "./ReviewListItem"
+import ReviewListItem from "./ReviewListItem";
+import styles from "./ReviewList.module.css";
 
-export default function ReviewList({ items, onUpdate, onDelete}) {
+export default function ReviewList({items, onUpdate, onDelete}) {
   return (
     <>
-      <ul>{items.map((item)=>(
-        <li key={item.id}>
-          <ReviewListItem item={item} onUpdate={onUpdate} onDelete={onDelete}  />
-        </li>
-      ))}</ul>
+      <ul className={styles.reviewList}>
+        {items.map((item) => (
+          <li key={item.id}>
+            <ReviewListItem item={item} onUpdate={onUpdate} onDelete={onDelete} />
+          </li>
+        ))}
+      </ul>
     </>
-  )
+  );
 }
-
-
