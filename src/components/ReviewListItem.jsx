@@ -4,13 +4,13 @@ import Modal from "./Modal";
 import ReviewForm from "./ReviewForm";
 import Button from "./Button";
 import placeholderImage from "../assets/placeholder.png";
+import formatDate from "./../utils/formatDate";
 
 const STARS = "★★★★★";
 
 export default function ReviewListItem({item, onUpdate, onDelete}) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  const dateString = new Date(item.createdAt).toLocaleDateString();
   const handleEditFormSubmit = (data) => {
     onUpdate(item.id, data);
     setIsEditModalOpen(false);
@@ -19,9 +19,9 @@ export default function ReviewListItem({item, onUpdate, onDelete}) {
     <div className={styles.reviewListItem}>
       <img className={styles.image} src={item.imgUrl ?? placeholderImage} alt={item.title} />
       <div className={styles.rows}>
-        <h1 className={styles.title}>{item.title}</h1>
+        <h2 className={styles.title}>{item.title}</h2>
         <p className={styles.rating}>{STARS.slice(0, item.rating)}</p>
-        <p className={styles.date}>{dateString}</p>
+        <p className={styles.date}>{formatDate(item.createdAt)}</p>
         <p className={styles.content}>{item.content}</p>
         <div>
           <Button className={styles.button} variant="ghost" onClick={() => setIsEditModalOpen(true)}>
