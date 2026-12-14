@@ -57,16 +57,20 @@ function App() {
     setIsCreateReviewOpen(false);
   };
 
-  const handleUpdate = (id, data) => {
-    const index = items.findIndex((item) => item.id === id);
-    const now = new Date();
-    const newItem = {
-      ...items[index],
-      ...data,
-      updatedAt: now.valueOf(),
-    };
-    const newItems = [...items.slice(0, index), newItem, ...items.slice(index + 1)];
-    setItems(newItems);
+  const handleUpdate = async (id, data) => {
+    const response = await axios.patch(`/film-reviews/${id}`, data);
+    const {review} = response.data;
+    setItems((prevItems) => {
+      const index = prevItems.findIndex((item) => item.id === id);
+      return [...prevItems.slice(0, index), review, ...prevItems.slice(index + 1)];
+    });
+
+    // const now = new Date();
+    // const newItem = {
+    //   ...items[index],
+    //   ...data,
+    //   updatedAt: now.valueOf(),
+    // };
   };
 
   const handleDelete = (id) => {
