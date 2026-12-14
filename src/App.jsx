@@ -8,17 +8,39 @@ import styles from "./App.module.css";
 import useTranslate from "./hooks/useTranslate";
 import axios from "./utils/axios";
 
+const LIMIT = 10;
+
 function App() {
   const t = useTranslate();
   const [items, setItems] = useState([]);
   const [order, setOrder] = useState("createdAt");
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
+  const [hasNext, setHasNext] = useState(false);
   // const sortedItems = items.sort((a, b) => b[order] - a[order]);
 
   const handleLoad = async (orderParams) => {
-    const response = await axios.get("/film-reviews", {params: {order: orderParams}});
-    const {reviews} = response.data;
+    const response = await axios.get("/film-reviews", {
+      params: {
+        order: orderParams,
+        limit: LIMIT,
+      },
+    });
+    const {reviews, paging} = response.data;
     setItems(reviews);
+    setHasNext(paging.hasNext);
+  };
+
+  const handleLoadMore = async () => {
+    const response = await axios.get("/film-reviews", {
+      params: {
+        order,
+        offset: items.length,
+        limit: LIMIT,
+      },
+    });
+    const {reviews, paging} = response.data;
+    setItems((prevItems) => [...prevItems, ...reviews]);
+    setHasNext(paging.hasNext);
   };
 
   const handleCreate = (data) => {
@@ -44,6 +66,7 @@ function App() {
     const newItems = [...items.slice(0, index), newItem, ...items.slice(index + 1)];
     setItems(newItems);
   };
+
   const handleDelete = (id) => {
     const nextItems = items.filter((item) => item.id !== id);
     setItems(nextItems);
@@ -73,6 +96,7 @@ function App() {
         </Modal>
       </div>
       <ReviewList items={items} onUpdate={handleUpdate} onDelete={handleDelete} />
+      {hasNext && <Button onClick={handleLoadMore}>더 불러오기</Button>}
     </Layout>
   );
 }
