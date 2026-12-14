@@ -1,19 +1,26 @@
 import {useState} from "react";
 import ReviewList from "./components/ReviewList";
-import mockItems from "./mock.json";
 import Modal from "./components/Modal";
 import Button from "./components/Button";
 import ReviewForm from "./components/ReviewForm";
 import Layout from "./components/Layout";
 import styles from "./App.module.css";
 import useTranslate from "./hooks/useTranslate";
+import axios from "./utils/axios";
 
 function App() {
   const t = useTranslate();
-  const [items, setItems] = useState(mockItems);
+  const [items, setItems] = useState([]);
   const [order, setOrder] = useState("createdAt");
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
   const sortedItems = items.sort((a, b) => b[order] - a[order]);
+
+  const handleLoad = async () => {
+    const response = await axios.get("/film-reviews");
+    const {reviews} = response.data;
+    setItems(reviews);
+  };
+
   const handleCreate = (data) => {
     const now = new Date();
     const newItem = {
@@ -25,6 +32,7 @@ function App() {
     setItems((prevItems) => [newItem, ...prevItems]);
     setIsCreateReviewOpen(false);
   };
+
   const handleUpdate = (id, data) => {
     const index = items.findIndex((item) => item.id === id);
     const now = new Date();
@@ -61,6 +69,7 @@ function App() {
         </Modal>
       </div>
       <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+      <button onClick={handleLoad}>불러오기</button>
     </Layout>
   );
 }
