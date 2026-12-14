@@ -73,9 +73,9 @@ function App() {
     // };
   };
 
-  const handleDelete = (id) => {
-    const nextItems = items.filter((item) => item.id !== id);
-    setItems(nextItems);
+  const handleDelete = async (id) => {
+    await axios.delete(`/film-reviews/${id}`);
+    setItems((prevItems) => prevItems.filter((item) => item.id !== id));
   };
 
   useEffect(() => {
