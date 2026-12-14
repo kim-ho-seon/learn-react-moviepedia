@@ -13,10 +13,10 @@ function App() {
   const [items, setItems] = useState([]);
   const [order, setOrder] = useState("createdAt");
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
-  const sortedItems = items.sort((a, b) => b[order] - a[order]);
+  // const sortedItems = items.sort((a, b) => b[order] - a[order]);
 
-  const handleLoad = async () => {
-    const response = await axios.get("/film-reviews");
+  const handleLoad = async (orderParams) => {
+    const response = await axios.get("/film-reviews", {params: {order: orderParams}});
     const {reviews} = response.data;
     setItems(reviews);
   };
@@ -50,8 +50,8 @@ function App() {
   };
 
   useEffect(() => {
-    handleLoad();
-  }, []);
+    handleLoad(order);
+  }, [order]);
 
   return (
     <Layout>
@@ -72,7 +72,7 @@ function App() {
           <ReviewForm onSubmit={handleCreate} />
         </Modal>
       </div>
-      <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
+      <ReviewList items={items} onUpdate={handleUpdate} onDelete={handleDelete} />
     </Layout>
   );
 }
