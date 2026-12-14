@@ -43,15 +43,17 @@ function App() {
     setHasNext(paging.hasNext);
   };
 
-  const handleCreate = (data) => {
-    const now = new Date();
-    const newItem = {
-      id: items.length + 1,
-      ...data,
-      createdAt: now.valueOf(),
-      updatedAt: now.valueOf(),
-    };
-    setItems((prevItems) => [newItem, ...prevItems]);
+  const handleCreate = async (data) => {
+    // const now = new Date();
+    // const newItem = {
+    //   id: items.length + 1,
+    //   ...data,
+    //   createdAt: now.valueOf(),
+    //   updatedAt: now.valueOf(),
+    // };
+    const response = await axios.post("/film-reviews", data);
+    const {review} = response.data;
+    setItems((prevItems) => [review, ...prevItems]);
     setIsCreateReviewOpen(false);
   };
 

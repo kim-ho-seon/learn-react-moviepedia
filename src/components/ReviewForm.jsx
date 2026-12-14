@@ -18,10 +18,12 @@ export default function ReviewForm({
 }) {
   const t = useTranslate();
   const inputRef = useRef(null);
-  const submit = (formData) => {
-    const data = Object.fromEntries(formData.entries());
-    onSubmit(data);
-  };
+
+  //
+  // const submit = (formData) => {
+  //   const data = Object.fromEntries(formData.entries());
+  //   onSubmit(data);
+  // };
 
   useEffect(() => {
     if (inputRef.current) {
@@ -29,7 +31,7 @@ export default function ReviewForm({
     }
   }, []);
   return (
-    <form className={styles.form} action={submit}>
+    <form className={styles.form} action={onSubmit}>
       <img src={placeholderImage} />
       <div className={styles.content}>
         <div className={styles.titleRating}>
