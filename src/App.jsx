@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import ReviewList from "./components/ReviewList";
 import Modal from "./components/Modal";
 import Button from "./components/Button";
@@ -49,6 +49,10 @@ function App() {
     setItems(nextItems);
   };
 
+  useEffect(() => {
+    handleLoad();
+  }, []);
+
   return (
     <Layout>
       <div className={styles.buttons}>
@@ -69,7 +73,6 @@ function App() {
         </Modal>
       </div>
       <ReviewList items={sortedItems} onUpdate={handleUpdate} onDelete={handleDelete} />
-      <button onClick={handleLoad}>불러오기</button>
     </Layout>
   );
 }
