@@ -17,6 +17,7 @@ function App() {
   const [isCreateReviewOpen, setIsCreateReviewOpen] = useState(false);
   const [hasNext, setHasNext] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
   // const sortedItems = items.sort((a, b) => b[order] - a[order]);
 
   const handleLoad = async (orderParams) => {
@@ -34,6 +35,7 @@ function App() {
   const handleLoadMore = async () => {
     let data = null;
     setIsLoading(true);
+    setError(null);
     try {
       const response = await axios.get("/film-reviews", {
         params: {
@@ -43,8 +45,9 @@ function App() {
         },
       });
       data = response.data;
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
+      setError(err);
     } finally {
       setIsLoading(false);
     }
@@ -118,6 +121,7 @@ function App() {
           더 불러오기
         </Button>
       )}
+      {error && <div>오류가 발생했습니다.</div>}
     </Layout>
   );
 }
