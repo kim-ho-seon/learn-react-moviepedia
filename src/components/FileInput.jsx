@@ -1,7 +1,9 @@
 import {useEffect, useRef, useState} from "react";
+import styles from "./FileInput.module.css";
 import placeholder from "../assets/placeholder.png";
+import closeIcon from "../assets/close.svg";
 
-export default function FileInput({name, initialPreview}) {
+export default function FileInput({name, initialPreview, className = ""}) {
   const [file, setFile] = useState();
   const [preview, setPreview] = useState(initialPreview);
   const inputRef = useRef();
@@ -15,6 +17,12 @@ export default function FileInput({name, initialPreview}) {
     setFile(null);
     if (inputRef.current) {
       inputRef.current.value = "";
+    }
+  };
+
+  const handleClick = () => {
+    if (inputRef.current) {
+      inputRef.current.click();
     }
   };
   useEffect(() => {
@@ -31,14 +39,14 @@ export default function FileInput({name, initialPreview}) {
   }, [file, initialPreview]);
 
   return (
-    <>
-      <input type="file" name={name} onChange={handleChange} ref={inputRef} />
-      <img src={preview || placeholder} alt="" />
+    <div className={`${styles.container} ${className}`}>
+      <input type="file" name={name} onChange={handleChange} ref={inputRef} hidden />
+      <img className={styles.preview} src={preview || placeholder} alt="" onClick={handleClick} />
       {file && (
-        <button type="button" onClick={handleClear}>
-          X
+        <button className={styles.clear} type="button" onClick={handleClear}>
+          <img className={styles.icon} src={closeIcon} alt="clear" />
         </button>
       )}
-    </>
+    </div>
   );
 }
