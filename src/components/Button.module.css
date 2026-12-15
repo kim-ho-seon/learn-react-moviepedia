@@ -11,6 +11,9 @@
   padding: 13px 40px;
 }
 
+.primary:disabled{
+ background-color: #999;
+}
 .ghost{
   background-color: transparent;
   font-size: 16px;
