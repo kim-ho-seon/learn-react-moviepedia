@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import ReviewList from "./components/ReviewList";
 import Modal from "./components/Modal";
 import Button from "./components/Button";
@@ -20,7 +20,7 @@ function App() {
   const [error, setError] = useState(null);
   // const sortedItems = items.sort((a, b) => b[order] - a[order]);
 
-  const handleLoad = async (orderParams) => {
+  const handleLoad = useCallback(async (orderParams) => {
     const response = await axios.get("/film-reviews", {
       params: {
         order: orderParams,
@@ -30,7 +30,7 @@ function App() {
     const {reviews, paging} = response.data;
     setItems(reviews);
     setHasNext(paging.hasNext);
-  };
+  }, []);
 
   const handleLoadMore = async () => {
     let data = null;
@@ -94,7 +94,7 @@ function App() {
 
   useEffect(() => {
     handleLoad(order);
-  }, [order]);
+  }, [order, handleLoad]);
 
   return (
     <Layout>
